@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import emailjs from '@emailjs/browser';
-import { emailjsConfig } from '../../config/emailjs';
+import { emailjsConfig } from '../../config/emailjsConfig';
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -18,7 +18,9 @@ const Contact = () => {
 
   // Initialize EmailJS
   useEffect(() => {
-    emailjs.init(emailjsConfig.publicKey);
+    if (emailjsConfig.publicKey) {
+      emailjs.init(emailjsConfig.publicKey);
+    }
   }, []);
 
   const handleChange = (e) => {
@@ -34,36 +36,19 @@ const Contact = () => {
     setIsSubmitting(true);
     setSubmitError(false);
     setErrorMessage('');
-    
-    console.log('Form submitted with data:', formData);
-    console.log('EmailJS config:', emailjsConfig);
-    
-    // Cek apakah EmailJS sudah dikonfigurasi
-    if (!emailjs || !emailjsConfig) {
-      console.log('EmailJS not configured, using demo mode');
-      // Fallback ke demo mode
-    setTimeout(() => {
-        setIsSubmitting(false);
-        setSubmitSuccess(true);
-        setFormData({
-          name: '',
-          email: '',
-          subject: '',
-          message: ''
-        });
-        
-        setTimeout(() => {
-          setSubmitSuccess(false);
-        }, 5000);
-      }, 1500);
+
+    if (!emailjsConfig.publicKey || !emailjsConfig.serviceId || !emailjsConfig.templateId) {
+      setIsSubmitting(false);
+      setSubmitError(true);
+      setErrorMessage('Contact form is not configured yet. Please contact me directly by email.');
+      setTimeout(() => {
+        setSubmitError(false);
+        setErrorMessage('');
+      }, 5000);
       return;
     }
     
     try {
-      console.log('Attempting to send email...');
-      console.log('Service ID:', emailjsConfig.serviceId);
-      console.log('Template ID:', emailjsConfig.templateId);
-      
       // Template parameters untuk EmailJS
       const templateParams = {
         from_name: formData.name,
@@ -73,8 +58,6 @@ const Contact = () => {
         to_email: 'garuruga02@gmail.com'
       };
 
-      console.log('Template params:', templateParams);
-
       // Kirim email menggunakan EmailJS
       const result = await emailjs.send(
         emailjsConfig.serviceId,
@@ -82,24 +65,21 @@ const Contact = () => {
         templateParams
       );
 
-      console.log('EmailJS result:', result);
-
-      if (result.status === 200) {
-        console.log('Email sent successfully!');
-        setSubmitSuccess(true);
-        // Reset form setelah berhasil
-        setFormData({
-          name: '',
-          email: '',
-          subject: '',
-          message: ''
-        });
-        
-        // Reset success message setelah 5 detik
-        setTimeout(() => {
-          setSubmitSuccess(false);
-        }, 5000);
+      if (result.status !== 200) {
+        throw new Error('Failed to send email. Please try again.');
       }
+
+      setSubmitSuccess(true);
+      setFormData({
+        name: '',
+        email: '',
+        subject: '',
+        message: ''
+      });
+
+      setTimeout(() => {
+        setSubmitSuccess(false);
+      }, 5000);
     } catch (error) {
       console.error('Email sending failed:', error);
       setSubmitError(true);
