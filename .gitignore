@@ -21,3 +21,6 @@
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# EmailJS credentials (jangan commit ke public repo!)
+src/config/emailjs.js
