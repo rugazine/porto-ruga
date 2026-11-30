@@ -359,7 +359,7 @@ const Contact = () => {
 
             {/* LinkedIn */}
             <motion.a
-              href="https://linkedin.com/in/ruga-zinedine-3ab0b6299"
+              href="https://www.linkedin.com/in/ruga-zinedine-airinka-3ab0b6299"
               target="_blank"
               rel="noopener noreferrer"
               className="group p-4 bg-white rounded-full text-black hover:shadow-lg hover:shadow-gray-300 transition-all duration-300 border-2 border-gray-200"
