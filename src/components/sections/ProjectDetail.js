@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { useParams, Link } from 'react-router-dom';
-import { FaArrowLeft, FaExternalLinkAlt, FaGithub } from 'react-icons/fa';
+import { FaArrowLeft, FaExternalLinkAlt } from 'react-icons/fa';
 import { getProjectById, getRelatedProjects } from '../../data/projectsData';
 import ProjectCard from '../ui/ProjectCard';
 import SEO from '../ui/SEO';

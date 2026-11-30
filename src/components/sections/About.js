@@ -1,7 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
-import { useAnimation } from '../../context/AnimationContext';
 import aboutMeImage from '../../assets/images/aboutme.jpg';
 import basketballIcon from '../../assets/images/basketball.png';
 import soccerIcon from '../../assets/images/soccer.png';
@@ -9,7 +8,6 @@ import guitarIcon from '../../assets/images/guitar.png';
 import codeIcon from '../../assets/images/mdi_code.svg';
 
 const About = () => {
-  const { staggerContainerVariant } = useAnimation();
   const navigate = useNavigate();
 
   const handleViewWork = () => {

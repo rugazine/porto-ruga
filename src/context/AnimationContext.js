@@ -16,17 +16,16 @@ export const AnimationProvider = ({ children }) => {
   // State for page transitions
   const [exitPageAnimation, setExitPageAnimation] = useState(false);
   
-  // Update cursor position on mouse move
-  const updateMousePosition = (e) => {
-    cursorX.set(e.clientX);
-    cursorY.set(e.clientY);
-  };
-  
   // Initialize mouse move event listener
   React.useEffect(() => {
+    const updateMousePosition = (e) => {
+      cursorX.set(e.clientX);
+      cursorY.set(e.clientY);
+    };
+
     window.addEventListener('mousemove', updateMousePosition);
     return () => window.removeEventListener('mousemove', updateMousePosition);
-  }, [updateMousePosition]);
+  }, [cursorX, cursorY]);
   
   // Animation variants for common elements
   const fadeInUpVariant = {

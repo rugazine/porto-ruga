@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 
 const ProjectCard = ({ project, index = 0, showDetailButton = true }) => {
   const navigate = useNavigate();

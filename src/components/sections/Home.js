@@ -1,6 +1,5 @@
 import React from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { Link } from 'react-scroll';
 import { useNavigate } from "react-router-dom";
 import { useAnimation } from "../../context/AnimationContext";
 import basketballIcon from '../../assets/images/basketball.png';
@@ -8,14 +7,6 @@ import computerIcon from '../../assets/images/computer.png';
 import guitarIcon from '../../assets/images/guitar.png';
 import soccerIcon from '../../assets/images/soccer.png';
 import portrait from "../../assets/images/aboutme.jpg";
-import codeIcon from "../../assets/images/mdi_code.svg";
-import portofolioweb from "../../assets/images/portofolioweb.png";
-import peteducation from "../../assets/images/peteducation.png";
-import musiceducation from "../../assets/images/musiceducation.png";
-import calculator from "../../assets/images/calculator.png";
-import spotify from "../../assets/images/spotify.png";
-import expensetracker from "../../assets/images/expensetracker.png";
-import campaigncoffee from "../../assets/images/campaigncoffee.png";
 import portoprev from "../../assets/images/portoprev.png";
 import musicprev from "../../assets/images/musicprev.png";
 import animalprev from "../../assets/images/animalprev.png";
@@ -34,14 +25,6 @@ const stagger = {
   show: { transition: { staggerChildren: 0.12, delayChildren: 0.2 } },
 };
 
-const floatKeyframes = {
-  y: [0, -8, 0],
-  rotate: [0, 6, 0],
-  transition: { duration: 4, repeat: Infinity, ease: "easeInOut" },
-};
-
-const roles = ["Designer", "Developer", "Problem Solver", "Lifelong Learner"];
-
 const Hero = () => {
   const navigate = useNavigate();
   const { staggerContainerVariant } = useAnimation?.() || {};
@@ -50,16 +33,6 @@ const Hero = () => {
   const y2 = useTransform(scrollY, [0, 300], [0, -100]);
   const y3 = useTransform(scrollY, [0, 300], [0, -150]);
   const opacity = useTransform(scrollY, [0, 200], [1, 0]);
-
-  // Parallax untuk design baru
-  const yParallax = useTransform(scrollY, [0, 300], [0, -60]);
-  const opacityParallax = useTransform(scrollY, [0, 200], [1, 0.6]);
-
-  const [roleIndex, setRoleIndex] = React.useState(0);
-  React.useEffect(() => {
-    const t = setInterval(() => setRoleIndex((i) => (i + 1) % roles.length), 1800);
-    return () => clearInterval(t);
-  }, []);
 
   const handleViewWork = () => {
     const homeSection = document.getElementById('home');
